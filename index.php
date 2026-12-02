@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
 
-// обработка заявок и сохраняем их в CSV на сервере XAMPP.
 $formStatus = '';
 $formError = '';
 $selectedTour = '';
