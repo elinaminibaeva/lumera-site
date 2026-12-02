@@ -1,0 +1,6 @@
+<?php require __DIR__.'/includes/bootstrap.php'; $pageTitle='LUMERA — Контакты'; $pageDescription='Путешествия LUMERA — продуманные маршруты и забота о деталях.'; require __DIR__.'/includes/header.php'; ?>
+<main class="site-main">
+<?php show_flash(); ?>
+<h1 class="page-title">Связаться с LUMERA</h1><p class="lead">Расскажите, каким вы представляете своё путешествие, — мы поможем продумать детали.</p><div class="grid"><section class="panel"><h2>Контакты</h2><p>Email: travel@lumera.ru</p><p>Режим работы: ежедневно, 10:00–20:00</p><p>Онлайн-консультации по предварительной заявке.</p></section><form class="form-card" method="post"><input type="hidden" name="csrf" value="<?=csrf()?>"><label>Имя</label><input name="name" required><label>Email</label><input type="email" name="email" required><label>Сообщение</label><textarea name="message" required></textarea><button class="submit-btn">Отправить</button></form></div><?php if($_SERVER['REQUEST_METHOD']==='POST'){try{check_csrf();db()->prepare('INSERT INTO contact_messages(name,email,message) VALUES(?,?,?)')->execute([trim($_POST['name']),trim($_POST['email']),trim($_POST['message'])]);echo '<div class="notice">Сообщение отправлено. Спасибо!</div>';}catch(Throwable $e){echo '<div class="notice error">'.e($e->getMessage()).'</div>';}}?>
+</main>
+<?php require __DIR__.'/includes/footer.php'; ?>

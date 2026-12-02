@@ -1,0 +1,6 @@
+<?php require __DIR__.'/includes/bootstrap.php'; $pageTitle='LUMERA — Регистрация'; $pageDescription='Путешествия LUMERA — продуманные маршруты и забота о деталях.'; require __DIR__.'/includes/header.php'; ?>
+<main class="site-main">
+<?php show_flash(); ?>
+<h1 class="page-title">Создать аккаунт</h1><form class="form-card" method="post"><input type="hidden" name="csrf" value="<?=csrf()?>"><label>Ваше имя</label><input name="name" required maxlength="100"><label>Email</label><input type="email" name="email" required><label>Пароль (не менее 8 символов)</label><input type="password" name="password" minlength="8" required><button class="submit-btn">Зарегистрироваться</button><p>Уже есть аккаунт? <a href="login.php">Войти</a></p></form><?php if($_SERVER['REQUEST_METHOD']==='POST'){try{check_csrf();$name=trim($_POST['name']??'');$email=trim($_POST['email']??'');$pass=$_POST['password']??'';if(strlen($pass)<8)throw new Exception('Пароль должен содержать не менее 8 символов.');$st=db()->prepare('INSERT INTO users(name,email,password,role) VALUES(?,?,?,\'user\')');$st->execute([$name,$email,password_hash($pass,PASSWORD_DEFAULT)]);flash('Аккаунт создан. Теперь войдите.');header('Location: login.php');exit;}catch(Throwable $e){echo '<div class="notice error">'.e($e->getMessage()).'</div>';}}?>
+</main>
+<?php require __DIR__.'/includes/footer.php'; ?>

@@ -1,0 +1,5 @@
+<?php require __DIR__.'/includes/bootstrap.php'; need_login(); $pageTitle='LUMERA — Избранное'; $pageDescription='Сохранённые путешествия LUMERA.'; require __DIR__.'/includes/header.php'; ?>
+<main class="site-main"><?php show_flash(); ?><h1 class="page-title">Избранное</h1>
+<?php try{$st=db()->prepare('SELECT t.* FROM favorites f JOIN tours t ON t.id=f.tour_id WHERE f.user_id=? AND t.active=1 ORDER BY f.id DESC');$st->execute([$_SESSION['user']['id']]);$tours=$st->fetchAll();}catch(Throwable $e){$tours=[];} ?>
+<div class="grid"><?php foreach($tours as $t):?><article class="tour-card"><img src="<?=e($t['image'])?>" alt="<?=e($t['country'])?>"><div class="meta"><?=e($t['country'])?> · <?= (int)$t['duration'] ?> дней</div><h3><?=e($t['name'])?></h3><p><?=e($t['description'])?></p><div class="price">от <?=number_format((int)$t['price'],0,',',' ')?> ₽</div><a class="action-link" href="tour.php?id=<?=(int)$t['id']?>">Открыть тур</a></article><?php endforeach;?></div>
+<?php if(!$tours):?><p class="empty">Вы пока ничего не добавили. <a href="tours.php">Посмотреть путешествия</a>.</p><?php endif;?></main><?php require __DIR__.'/includes/footer.php'; ?>

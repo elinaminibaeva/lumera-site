@@ -1,0 +1,6 @@
+<?php require __DIR__.'/includes/bootstrap.php'; $pageTitle='LUMERA — Вход'; $pageDescription='Путешествия LUMERA — продуманные маршруты и забота о деталях.'; require __DIR__.'/includes/header.php'; ?>
+<main class="site-main">
+<?php show_flash(); ?>
+<h1 class="page-title">Вход в аккаунт</h1><form class="form-card" method="post"><input type="hidden" name="csrf" value="<?=csrf()?>"><label>Email</label><input type="email" name="email" required><label>Пароль</label><input type="password" name="password" required><button class="submit-btn" name="login">Войти</button><p>Нет аккаунта? <a href="register.php">Зарегистрироваться</a></p></form><?php if($_SERVER['REQUEST_METHOD']==='POST'){try{check_csrf();$st=db()->prepare('SELECT id,name,email,password,role FROM users WHERE email=?');$st->execute([trim($_POST['email']??'')]);$u=$st->fetch();if($u&&password_verify($_POST['password']??'',$u['password'])){unset($u['password']);$_SESSION['user']=$u;session_regenerate_id(true);header('Location: account.php');exit;}echo '<div class="notice error">Неверный email или пароль.</div>';}catch(Throwable $e){echo '<div class="notice error">'.e($e->getMessage()).'</div>';}}?>
+</main>
+<?php require __DIR__.'/includes/footer.php'; ?>

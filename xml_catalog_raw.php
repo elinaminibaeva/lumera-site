@@ -1,0 +1,3 @@
+<?php
+$xml=simplexml_load_file(__DIR__.'/api/tours.xml'); if(!$xml){http_response_code(500);exit('XML не прочитан');}
+?><!doctype html><html lang="ru"><meta charset="utf-8"><title>XML-каталог LUMERA</title><body><h1>Каталог LUMERA — вывод средствами PHP</h1><table border="1" cellpadding="8"><tr><th>ID</th><th>Тур</th><th>Страна</th><th>Цена</th><th>Длительность</th></tr><?php foreach($xml->tour as $t):?><tr><td><?=htmlspecialchars((string)$t->id)?></td><td><?=htmlspecialchars((string)$t->name)?></td><td><?=htmlspecialchars((string)$t->country)?></td><td><?=number_format((int)$t->price,0,',',' ')?> ₽</td><td><?=htmlspecialchars((string)$t->duration)?></td></tr><?php endforeach;?></table><p><a href="xml_catalog.php">Открыть вариант с XSLT</a></p></body></html>

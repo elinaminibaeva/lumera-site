@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.php
+Disallow: /admin_users.php
+Disallow: /admin_tours.php
+Disallow: /storage/
+Sitemap: /sitemap.xml
